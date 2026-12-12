@@ -1,0 +1,34 @@
+body :is(.btn, .custom-toggler, .admin-sidebar-toggle, .page-link),
+body :is(.admin-form-card, .client-page) .btn {
+    transition: background-color 150ms ease, border-color 150ms ease,
+        color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+body :is(.btn, .custom-toggler, .admin-sidebar-toggle, .page-link):active:not(:is(:disabled, .disabled, [aria-disabled="true"])) {
+    transform: translateY(1px);
+}
+
+body :is(a, button, input:not([type="hidden"]), select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #35236b;
+    outline-offset: 2px;
+}
+
+body :is(.btn, .custom-toggler, .admin-sidebar-toggle, .page-link):focus-visible {
+    box-shadow: 0 0 0 2px white;
+}
+
+body .custom-toggler:focus:not(:focus-visible) {
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+    body :is(.btn, .custom-toggler, .admin-sidebar-toggle, .page-link):active:not(:is(:disabled, .disabled, [aria-disabled="true"])) {
+        transform: none;
+    }
+}

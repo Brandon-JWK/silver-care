@@ -21,11 +21,6 @@
     --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.15);
 }
 
-/* Smooth transitions for UI */
-html, body, button, a, .nav-link {
-    transition: 0.25s ease;
-}
-
 /* ======================================================
    NAVBAR
 ====================================================== */
@@ -130,16 +125,6 @@ html, body, button, a, .nav-link {
 .custom-toggler:hover .navbar-toggler-icon::after,
 .custom-toggler:hover .navbar-toggler-icon div {
     filter: hue-rotate(35deg) brightness(1.4);
-}
-
-/* Remove Bootstrap focus ring from navbar toggler */
-.custom-toggler:focus,
-.custom-toggler:focus-visible,
-.custom-toggler:focus:not(:focus-visible),
-.custom-toggler:active:focus,
-.custom-toggler:active {
-    outline: none !important;
-    box-shadow: none !important;
 }
 
 /* ======================================================

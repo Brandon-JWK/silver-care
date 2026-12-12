@@ -9,6 +9,15 @@ The system follows proper MVC structure (Model–View–Controller), uses a MySQ
 
 ---
 
+## Open in Eclipse
+
+1. Use **Eclipse IDE for Enterprise Java and Web Developers** with a Java 21 JDK.
+2. In **File → Import → General → Existing Projects into Workspace**, select this directory. Import the project in place. If Eclipse already has a project called `JAD-assignment-1`, use a separate Eclipse workspace for this checkout.
+3. In **Preferences → Server → Runtime Environments**, configure Apache Tomcat 10.1 with the JDK. The checked-in Eclipse runtime name is `apache-tomcat-10.1.36`. If the installed runtime has a different name, reselect it in **Project Properties → Targeted Runtimes**. The project uses Java 21 and Dynamic Web Module 6.0.
+4. Add the project to the Tomcat server from the **Servers** view. The Eclipse context path is `/JAD-assignment-1`.
+
+The GitHub source archive excludes bundled dependency JARs. Use the authorised local Eclipse checkout with the Java libraries available to reproduce the verified build.
+
 ## Features
 
 ### Client Features
