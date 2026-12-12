@@ -134,6 +134,14 @@ The checkout revamp builds on the two-person Silver Care group project at c1e9b0
 
 The [fictional checkout fixture](docs/fixtures/checkout.sql) supports the local P03 rehearsal. With Java 21, Tomcat 10.1.48, MySQL 8.0.41 and Edge, it compiles the Java source, stages the JSPs, and rehearses login, cart and Pay Later against fictional data. The original SQL setup is unavailable, so fixture coverage is limited to the tested journey. Live card payment is outside the rehearsal.
 
+## Eclipse rebuild
+
+Shared controls have visible keyboard focus and reduced-motion support. The mobile administration menu opens by keyboard and returns focus on Escape. Service counts render in an accessible table without an external chart script.
+
+The isolated Tomcat 10.1.36 rehearsal passed 25 HTTP and database checks plus the Edge booking and administration workflows using fictional records.
+
+[Mobile admin dashboard](docs/evidence/admin-dashboard-390.png) · [Keyboard focus in the mobile menu](docs/evidence/admin-menu-390.png)
+
 ## Screenshots
 
 | Version | Views |

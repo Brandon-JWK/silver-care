@@ -94,7 +94,6 @@
 
 /* Active click effect */
 .custom-toggler:active {
-    transform: scale(0.92) !important;
     filter: hue-rotate(55deg) brightness(1.3) !important;
 }
 
@@ -234,24 +233,36 @@
 }
 
 /* Mobile: Slide-out sidebar */
-@media (max-width: 992px) {
+@media (max-width: 767.98px) {
     .admin-sidebar-toggle {
         display: block;
+    }
+
+    .admin-sidebar-toggle[aria-expanded="true"] {
+        left: auto;
+        right: 14px;
+        top: 14px;
+        bottom: auto;
     }
 
     #adminSidebar {
         position: fixed;
         top: 0;
         left: 0;
-        transform: translateX(-260px);
-        width: 240px;
+        transform: translateX(-110%);
+        visibility: hidden;
+        width: min(17.5rem, 85vw);
         height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
         z-index: 2500;
-        transition: transform 0.3s ease;
+        transition: transform 200ms ease, visibility 0s linear 200ms;
     }
 
     #adminSidebar.active {
         transform: translateX(0);
+        visibility: visible;
+        transition-delay: 0s;
     }
 
     .admin-layout {

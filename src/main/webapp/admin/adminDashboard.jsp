@@ -2,6 +2,7 @@
 <%@ page import="java.util.*" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="models.Service, models.Category" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <%@ include file="../includes/header.jsp" %>
 <%@ include file="../includes/navbar.jsp" %>
@@ -13,8 +14,12 @@
     CategoryDao categoryDao = new CategoryDao();
     ClientDao clientDao = new ClientDao();
 
-    int totalServices = serviceDao.getAllServices().size();
-    int totalCategories = categoryDao.getAllCategories().size();
+    List<Service> allServices = serviceDao.getAllServices();
+    int totalServices = allServices.size();
+    Map<Integer, Integer> servicesByCategory = new HashMap<>();
+    for (Service service : allServices) {
+        servicesByCategory.merge(service.getCategoryId(), 1, Integer::sum);
+    }
     int totalClients = clientDao.getAllClients().size();
 
     // Pagination
@@ -42,6 +47,7 @@
 
     // Category map (for display + sorting)
     List<Category> categories = categoryDao.getAllCategories();
+    int totalCategories = categories.size();
     Map<Integer, String> categoryNameMap = new HashMap<>();
     for (Category c : categories) categoryNameMap.put(c.getCategoryId(), c.getCategoryName());
 
@@ -133,7 +139,7 @@
                                 <a class="btn btn-outline-secondary btn-sm" href="adminDashboard.jsp">Reset</a>
                             </div>
 
-                            <form method="get" action="adminDashboard.jsp" class="d-flex gap-3 mb-3">
+                            <form method="get" action="adminDashboard.jsp" class="service-filters mb-3">
                                 <input type="hidden" name="page" value="1"/>
                                 <input type="hidden" name="sortBy" value="<%= sortBy %>"/>
                                 <input type="hidden" name="sortDir" value="<%= sortDir %>"/>
@@ -142,10 +148,10 @@
                                        name="keyword"
                                        class="form-control"
                                        placeholder="Search services..."
-                                       style="max-width: 250px"
+                                       aria-label="Search services"
                                        value="<%= (keyword != null) ? keyword : "" %>">
 
-                                <select name="categoryId" class="form-select" style="max-width: 250px;">
+                                <select name="categoryId" class="form-select" aria-label="Filter by category">
                                     <option value="">All Categories</option>
                                     <%
                                         String selectedCat = request.getParameter("categoryId");
@@ -212,43 +218,39 @@
                              </div>
                         </div>
 
-                        <div class="card p-4 shadow-sm mb-4">
-                            <h4 class="mb-4">Service Analytics</h4>
-                            <canvas id="serviceChart"></canvas>
-                        </div>
-
-                        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-                        <script>
-                            const ctx = document.getElementById('serviceChart').getContext('2d');
-
-                            const dataSets = [
-                                <%
-                                for (Category c : categoryDao.getAllCategories()) {
-                                    int count = serviceDao.getServicesByCategory(c.getCategoryId()).size();
-                                %>
-                                {
-                                    label: "<%= c.getCategoryName() %>",
-                                    data: [<%= count %>],
-                                    backgroundColor: "#" + ("000000" + Math.floor(Math.random()*16777215).toString(16)).slice(-6)
-                                },
-                                <% } %>
-                            ];
-
-                            new Chart(ctx, {
-                                type: 'bar',
-                                data: {
-                                    labels: ["Services"],
-                                    datasets: dataSets
-                                },
-                                options: {
-                                    responsive: true,
-                                    plugins: {
-                                        legend: { display: true }
-                                    }
-                                }
-                            });
-                        </script>
+                        <section class="card p-3 shadow-sm mb-4" aria-labelledby="serviceCounts">
+                            <h2 class="h4" id="serviceCounts">Services by category</h2>
+                            <% if (categories.isEmpty()) { %>
+                                <p class="mb-0">No service categories yet.</p>
+                            <% } else { %>
+                                <div class="table-responsive p-0 shadow-none">
+                                    <table class="table align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Category</th>
+                                                <th scope="col">Services</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% for (Category category : categories) {
+                                                int count = servicesByCategory.getOrDefault(category.getCategoryId(), 0);
+                                            %>
+                                            <tr>
+                                                <th scope="row"><c:out value="<%= category.getCategoryName() %>"/></th>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <meter class="flex-grow-1" min="0" max="<%= Math.max(totalServices, 1) %>"
+                                                               value="<%= count %>" aria-hidden="true"></meter>
+                                                        <span><%= count %></span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <% } %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } %>
+                        </section>
 
                     </div>
                 </main>

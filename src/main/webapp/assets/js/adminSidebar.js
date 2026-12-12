@@ -1,31 +1,51 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const sidebar = document.getElementById("adminSidebar");
-  const toggle = document.getElementById("adminSidebarToggle");
-  const overlay = document.getElementById("sidebarOverlay");
+const sidebar = document.getElementById("adminSidebar");
+const toggle = document.getElementById("adminSidebarToggle");
+const overlay = document.getElementById("sidebarOverlay");
 
-  if (!sidebar || !toggle || !overlay) return;
-
-  function openSidebar() {
-    sidebar.classList.add("active");
-    overlay.classList.add("active");
-    document.body.classList.add("no-scroll");
+if (sidebar && toggle && overlay) {
+  const mobile = window.matchMedia("(max-width: 767.98px)");
+  const firstLink = sidebar.querySelector("a");
+  for (const link of sidebar.querySelectorAll("a")) {
+    if (link.pathname === window.location.pathname) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
   }
 
-  function closeSidebar() {
-    sidebar.classList.remove("active");
-    overlay.classList.remove("active");
-    document.body.classList.remove("no-scroll");
+  function setOpen(open) {
+    const expanded = mobile.matches && open;
+    sidebar.classList.toggle("active", expanded);
+    overlay.classList.toggle("active", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    sidebar.inert = mobile.matches && !expanded;
+    if (expanded) firstLink?.focus();
+  }
+
+  function closeAndFocusToggle() {
+    toggle.focus();
+    setOpen(false);
   }
 
   toggle.addEventListener("click", () => {
-    const isOpen = sidebar.classList.contains("active");
-    isOpen ? closeSidebar() : openSidebar();
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
-  overlay.addEventListener("click", closeSidebar);
+  overlay.addEventListener("click", closeAndFocusToggle);
 
-  // Close when resizing back to desktop
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 992) closeSidebar();
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      event.preventDefault();
+      closeAndFocusToggle();
+    }
   });
-});
+
+  document.addEventListener("focusin", event => {
+    if (event.target !== toggle && !sidebar.contains(event.target)) setOpen(false);
+  });
+
+  mobile.addEventListener("change", () => {
+    if (mobile.matches && sidebar.contains(document.activeElement)) toggle.focus();
+    setOpen(false);
+  });
+  setOpen(false);
+}
