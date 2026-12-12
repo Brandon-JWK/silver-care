@@ -140,7 +140,7 @@ Shared controls have visible keyboard focus and reduced-motion support. The mobi
 
 The isolated Tomcat 10.1.36 rehearsal passed 25 HTTP and database checks plus the Edge booking and administration workflows using fictional records.
 
-[Mobile admin dashboard](docs/evidence/admin-dashboard-390.png) · [Keyboard focus in the mobile menu](docs/evidence/admin-menu-390.png)
+[Desktop checkout](docs/evidence/checkout-1440.png) · [Mobile confirmation](docs/evidence/confirmation-390.png) · [Mobile admin dashboard](docs/evidence/admin-dashboard-390.png) · [Keyboard focus in the mobile menu](docs/evidence/admin-menu-390.png)
 
 ## Screenshots
 
