@@ -1,0 +1,7 @@
+<nav class="booking-steps" aria-label="Booking steps">
+    <ol>
+        <li aria-current="${bookingStep == 1 ? 'step' : 'false'}"><span aria-hidden="true">1</span> Cart</li>
+        <li aria-current="${bookingStep == 2 ? 'step' : 'false'}"><span aria-hidden="true">2</span> Checkout</li>
+        <li aria-current="${bookingStep == 3 ? 'step' : 'false'}"><span aria-hidden="true">3</span> Confirmed</li>
+    </ol>
+</nav>
